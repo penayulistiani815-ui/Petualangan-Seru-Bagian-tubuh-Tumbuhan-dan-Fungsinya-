@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petualangan Seru Bagian Tubuh Tumbuhan</title>
+<style>
+/* 🎨 WARNA: ubah di sini (hijau, kuning, pink, biru, ungu muda) */
+:root{--g:#a8e6a1;--y:#ffe680;--p:#ffb8d9;--b:#a9d8ff;--v:#d6c4ff;--ink:#3b2f5c;--gd:#2f7d46;--line:3px solid var(--ink)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Baloo 2","Comic Sans MS","Chalkboard SE","Trebuchet MS",sans-serif;color:var(--ink);font-size:1.1rem;line-height:1.5;min-height:100vh;
+ background:radial-gradient(circle,#ffffff80 2px,transparent 2.5px) 0 0/26px 26px,linear-gradient(#bfe6ff,#e6f8ff 45%,#d9f5c8 80%,#a8e6a1)}
+main{max-width:900px;margin:0 auto;padding:12px 14px 150px;position:relative;z-index:1}
+.page{display:none}.page.on{display:block;animation:in .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes in{from{opacity:0;transform:translateY(18px) scale(.97)}}
+.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--y);border-bottom:var(--line);font-weight:800}
+body[data-p=home] .topbar{display:none}
+.topbar b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.topbar .btn{margin:0;padding:.3em .9em;font-size:1rem}
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.sky span{position:absolute}
+.sun{top:56px;right:12px;font-size:3.4rem;animation:spin 40s linear infinite}
+.c1{top:70px;font-size:3rem;opacity:.9;animation:drift 60s linear infinite}.c2{top:130px;font-size:2.2rem;opacity:.8;animation:drift 85s linear infinite -30s}
+.f1{top:55%;font-size:2rem;animation:fly 14s ease-in-out infinite}.f2{top:70%;font-size:1.8rem;animation:fly 11s ease-in-out infinite -5s}
+.hills{position:fixed;left:0;right:0;bottom:0;width:100%;height:120px;z-index:0;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes drift{from{left:-80px}to{left:105%}}
+@keyframes fly{0%,100%{left:5%;transform:translateY(0)}50%{left:85%;transform:translateY(-40px)}}
+h1,h2,h3{line-height:1.15;margin:.3em 0}
+h1{font-size:clamp(1.9rem,7.5vw,3.3rem);color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:0 5px 0 var(--ink)}
+h2{display:inline-block;font-size:clamp(1.3rem,4.6vw,1.9rem);background:var(--p);border:var(--line);border-radius:18px;padding:.15em .8em;box-shadow:0 5px 0 var(--ink);transform:rotate(-1.5deg)}
+.center{text-align:center}
+.card{background:#fffef7;border:var(--line);border-radius:28px;padding:20px;margin:16px 0;box-shadow:0 8px 0 var(--ink)}
+.card.hero{background:linear-gradient(#fff 0,#fff7d6 100%);position:relative;overflow:hidden}
+.garden{display:block;width:calc(100% + 40px);margin:0 -20px -20px;height:auto}
+.say{position:relative;display:inline-block;background:#fff;border:var(--line);border-radius:22px;padding:10px 16px;margin:6px 0 14px;font-weight:700}
+.say:after{content:"";position:absolute;left:50%;bottom:-13px;width:20px;height:20px;background:#fff;border:var(--line);border-top:0;border-left:0;transform:translateX(-50%) rotate(45deg)}
+.mas{width:130px;height:140px;display:block;margin:0 auto;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(2deg)}}
+.btn,.back{font:inherit;font-weight:800;font-size:1.15rem;border:var(--line);border-radius:999px;padding:.65em 1.4em;margin:8px 4px;background:var(--g);color:var(--ink);box-shadow:0 6px 0 var(--ink);cursor:pointer;transition:transform .1s,box-shadow .1s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active,.back:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+.btn.y{background:var(--y)}.btn.p{background:var(--p)}.btn.b{background:var(--b)}.btn.v{background:var(--v)}
+.btn.big{font-size:1.5rem;padding:.7em 1.7em;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.back{background:#fff;font-size:1rem;padding:.4em 1.1em;margin:10px 0 0}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:20px}
+.menu .btn{margin:0;padding:18px 10px;font-size:1.15rem;border-radius:26px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 8px 0 var(--ink)}
+.menu .btn span{width:70px;height:70px;border-radius:50%;background:#fff;border:var(--line);display:grid;place-items:center;font-size:2.3rem}
+.menu .btn:nth-child(odd){transform:rotate(-1.2deg)}.menu .btn:nth-child(even){transform:rotate(1.2deg)}
+.menu .btn:hover{transform:rotate(0)}
+ol,ul{padding-left:1.4em}li{margin:.4em 0}
+ol.steps{list-style:none;padding:0;counter-reset:s}ol.steps li{counter-increment:s;display:flex;gap:10px;align-items:center;background:#fff;border:var(--line);border-radius:18px;padding:8px 12px}
+ol.steps li:before{content:counter(s);flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--y);border:var(--line);font-weight:800}
+input,textarea,select{font:inherit;width:100%;padding:.6em .9em;border:var(--line);border-radius:16px;margin:6px 0;color:var(--ink);background:#fff}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:4px solid #ff9ec7}
+.err{color:#c0305a;min-height:1.4em;font-weight:700}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}.tabs .btn{margin:4px;padding:.35em .9em;font-size:1rem;box-shadow:0 4px 0 var(--ink)}.tabs .btn.on{outline:4px solid #ff6fae}
+.emo{font-size:4.5rem;text-align:center;line-height:1.1}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:center}
+.note{background:var(--y);border:2px dashed var(--ink);border-radius:18px;padding:10px 14px}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chip{font:inherit;display:block;width:100%;margin:6px 0;padding:.55em;border:var(--line);background:var(--b);border-radius:16px;cursor:pointer;color:var(--ink);font-size:1rem;box-shadow:0 4px 0 var(--ink)}
+.chip.sel{background:var(--y);transform:scale(1.04)}.chip.ok{background:#a8f0b0;box-shadow:none;transform:translateY(4px)}.chip.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.top{display:flex;justify-content:space-between;font-weight:800}
+.bar{height:20px;background:#fff;border:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 14px}.bar i{display:block;height:100%;background:repeating-linear-gradient(45deg,#8fd694 0 12px,#a8e6a1 12px 24px);transition:width .4s}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-weight:700;padding:.7em 1em;margin:10px 0;border:var(--line);background:var(--b);border-radius:20px;cursor:pointer;color:var(--ink);box-shadow:0 5px 0 var(--ink);transition:transform .1s}
+.opt:hover:not(:disabled){filter:brightness(1.06)}.opt:disabled{cursor:default}.opt.ok{background:#a8f0b0;box-shadow:none;transform:translateY(5px)}.opt.no{background:#ffb3c1;box-shadow:none;transform:translateY(5px)}
+.mrow{display:grid;grid-template-columns:1fr 2fr;gap:8px;align-items:center}
+.fb{font-weight:800;min-height:1.5em;margin:8px 0}.hide{display:none}
+table{width:100%;border-collapse:collapse}td{padding:.45em .6em;border-bottom:2px dashed var(--ink)}td:first-child{font-weight:800;width:45%}
+.score{display:inline-grid;place-items:center;width:150px;height:150px;border-radius:50%;background:var(--y);border:var(--line);box-shadow:0 8px 0 var(--ink);font-size:4.5rem;font-weight:800;animation:pulse 2s ease-in-out infinite}
+.vbox{aspect-ratio:16/9;width:100%;border-radius:22px;overflow:hidden;background:var(--v);border:4px dashed var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px}
+.vbox.has{border:var(--line);padding:0;background:#000}.vbox iframe,.vbox video{width:100%;height:100%;border:0}
+.rq{margin:14px 0}.rad label{display:block;margin:2px 0}.rad input{width:auto;margin-right:6px}
+.pop{position:fixed;font-size:2rem;pointer-events:none;z-index:9;animation:up 1s ease-out forwards}
+@keyframes up{to{transform:translateY(-160px) rotate(40deg);opacity:0}}
+footer{text-align:center;font-size:.9rem;padding:10px;position:relative;z-index:1;margin-top:-100px;font-weight:700}
+.sway{transform-origin:bottom center;animation:sway 3s ease-in-out infinite}@keyframes sway{50%{transform:rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:520px){.mrow{grid-template-columns:1fr}.mcols{gap:6px}.card{padding:16px}}
+@media print{.sky,.hills,.topbar,.back,.btn,footer{display:none!important}body{background:#fff}.card{box-shadow:none}}
+</style>
+</head>
+<body data-p="home">
+<!-- Maskot "Si Tunas" (gambar dipakai ulang di banyak halaman) -->
+<svg width="0" height="0" style="position:absolute"><symbol id="mas" viewBox="0 0 120 130">
+<path d="M60 40C40 5 10 15 18 38c12 8 30 6 42 2z" fill="#8fd694"/><path d="M60 40C80 5 110 15 102 38c-12 8-30 6-42 2z" fill="#6cc47a"/>
+<rect x="30" y="102" width="60" height="26" rx="8" fill="#f4b183"/><circle cx="60" cy="72" r="34" fill="#c9f0b8" stroke="#6cc47a" stroke-width="3"/>
+<circle cx="48" cy="68" r="5" fill="#3b2f5c"/><circle cx="72" cy="68" r="5" fill="#3b2f5c"/><circle cx="40" cy="80" r="6" fill="#ffb3cf" opacity=".8"/><circle cx="80" cy="80" r="6" fill="#ffb3cf" opacity=".8"/>
+<path d="M50 82q10 10 20 0" stroke="#3b2f5c" stroke-width="3" fill="none" stroke-linecap="round"/></symbol></svg>
+
+<div class="sky"><span class="sun">☀️</span><span class="c1">☁️</span><span class="c2">☁️</span><span class="f1">🦋</span><span class="f2">🐝</span></div>
+
+<div class="topbar"><button class="btn y" data-go="menu">🏠 Menu</button><b>🌻 Petualangan Tumbuhan</b><span id="who"></span></div>
+<svg class="hills" viewBox="0 0 800 120" preserveAspectRatio="none"><path d="M0 70Q120 10 260 60T520 50T800 40V120H0z" fill="#8fd694" stroke="#3b2f5c" stroke-width="3"/><path d="M0 100Q160 50 330 90T640 85T800 80V120H0z" fill="#6cc47a" stroke="#3b2f5c" stroke-width="3"/></svg>
+<main>
+<!-- ============ HALAMAN PEMBUKA ============ -->
+<section class="page on" id="p-home">
+ <div class="card hero center">
+  <div style="font-size:2rem">🌻🌷🌳🌼🍎</div>
+  <h1>PETUALANGAN SERU BAGIAN TUBUH TUMBUHAN</h1>
+  <div class="say">Halo, Sahabat Tumbuhan! Yuk, kita mulai petualangan seru mengenal bagian tubuh tumbuhan!</div>
+  <svg class="mas" style="width:170px;height:185px"><use href="#mas"/></svg>
+  <button class="btn big" data-go="menu">🚀 MULAI PETUALANGAN</button>
+  <p class="note">IPAS Kelas 4 SD<br>Dibuat oleh: <b class="cr"></b><br>Sekolah: <b class="sc"></b></p>
+  <!-- ✏️ Gambar taman: boleh diubah/dihapus -->
+  <svg class="garden" viewBox="0 0 400 110" preserveAspectRatio="xMidYMax slice"><path d="M0 60Q100 20 200 55T400 45V110H0z" fill="#a8e6a1"/><path d="M0 85Q120 55 240 85T400 75V110H0z" fill="#8fd694"/>
+   <g class="sway"><path d="M60 100V60" stroke="#2f7d46" stroke-width="4"/><circle cx="60" cy="52" r="9" fill="#ffb8d9" stroke="#3b2f5c" stroke-width="2"/><circle cx="60" cy="52" r="4" fill="#ffe680"/></g>
+   <g class="sway" style="animation-delay:-1s"><path d="M140 104V70" stroke="#2f7d46" stroke-width="4"/><circle cx="140" cy="62" r="9" fill="#d6c4ff" stroke="#3b2f5c" stroke-width="2"/><circle cx="140" cy="62" r="4" fill="#ffe680"/></g>
+   <g><rect x="270" y="55" width="12" height="45" fill="#b5835a"/><circle cx="276" cy="45" r="30" fill="#6cc47a" stroke="#3b2f5c" stroke-width="2"/><circle cx="265" cy="40" r="5" fill="#ff7b7b"/><circle cx="288" cy="50" r="5" fill="#ff7b7b"/></g>
+   <g class="sway" style="animation-delay:-2s"><path d="M340 102V68" stroke="#2f7d46" stroke-width="4"/><circle cx="340" cy="60" r="9" fill="#ffe680" stroke="#3b2f5c" stroke-width="2"/><circle cx="340" cy="60" r="4" fill="#ff9ec7"/></g></svg>
+ </div>
+</section>
+
+<!-- ============ MENU UTAMA ============ -->
+<section class="page" id="p-menu">
+ <div class="card center"><svg class="mas"><use href="#mas"/></svg><h2>Menu Utama</h2><p>Pilih kegiatan belajarmu!</p></div>
+ <div class="menu" id="menuGrid"></div>
+</section>
+
+<!-- ============ PETUNJUK ============ -->
+<section class="page" id="p-petunjuk">
+ <button class="back" data-go="menu">⬅ Menu Utama</button>
+ <div class="card"><svg class="mas"><use href="#mas"/></svg><h2 class="center">📖 Petunjuk Pengerjaan</h2><ol class="steps" id="petunjukList"></ol></div>
+</section>
+
+<!-- ============ TUJUAN ============ -->
+<section class="page" id="p-tujuan">
+ <button class="back" data-go="menu">⬅ Menu Utama</button>
+ <div class="card"><h2>🎯 Tujuan Pembelajaran</h2><p>Setelah mengikuti pembelajaran, siswa diharapkan mampu:</p>
+ <ol><li>Menyebutkan bagian-bagian utama tubuh tumbuhan.</li><li>Mengidentifikasi fungsi akar, batang, daun, bunga, buah, dan biji.</li><li>Menjelaskan hubungan antara bagian tubuh tumbuhan dengan fungsinya.</li><li>Mengidentifikasi bagian tumbuhan melalui gambar.</li><li>Menyelesaikan LKPD dan kuis dengan baik.</li></ol></div>
+</section>
+
+<!-- ============ MATERI ============ -->
+<section class="page" id="p-materi">
+ <button class="back" data-go="menu">⬅ Menu Utama</button>
+ <div class="card"><h2>🌱 Materi: Bagian Tubuh Tumbuhan</h2>
+  <div class="grid2">
+   <svg viewBox="0 0 320 340" role="img" aria-label="Gambar tumbuhan dengan nama bagiannya">
+    <rect y="200" width="320" height="140" rx="16" fill="#efd9b8"/><rect y="196" width="320" height="9" fill="#8fd694"/>
+    <g stroke="#b5835a" stroke-width="4" stroke-linecap="round" fill="none"><path d="M160 200V305M160 230L125 262M160 250L195 285M160 275L130 300"/></g>
+    <rect x="154" y="62" width="12" height="140" rx="5" fill="#6cc47a"/>
+    <ellipse cx="125" cy="140" rx="32" ry="14" fill="#8fd694" transform="rotate(-25 125 140)"/><ellipse cx="196" cy="165" rx="32" ry="14" fill="#8fd694" transform="rotate(25 196 165)"/>
+    <path d="M166 100Q190 98 200 108" stroke="#6cc47a" stroke-width="3" fill="none"/><circle cx="208" cy="118" r="14" fill="#ff9f80"/>
+    <ellipse cx="248" cy="150" rx="8" ry="5" fill="#a0693d"/>
+    <g fill="#ff9ec7"><circle cx="160" cy="32" r="14"/><circle cx="177" cy="45" r="14"/><circle cx="171" cy="66" r="14"/><circle cx="149" cy="66" r="14"/><circle cx="143" cy="45" r="14"/></g><circle cx="160" cy="52" r="11" fill="#ffe066"/>
+    <g font-size="16" font-weight="700" fill="#3b2f5c"><text x="205" y="30">Bunga</text><text x="234" y="124">Buah</text><text x="262" y="155">Biji</text><text x="6" y="118">Daun</text><text x="6" y="190">Batang</text><text x="212" y="292">Akar</text></g>
+    <g stroke="#3b2f5c" stroke-width="1.5"><path d="M190 38L203 28M42 114L100 134M62 186L154 186M200 285L210 290"/></g>
+   </svg>
+   <div><div class="tabs" id="tabs"></div><div id="partBox"></div></div>
+  </div>
+ </div>
+ <div class="card"><h2>🧩 Ayo Cocokkan!</h2><p>Klik bagian tumbuhan di kiri, lalu klik fungsinya di kanan.</p><div class="mcols" id="mg"></div><p class="fb" id="mgf"></p><button class="btn v" id="mgr">🔄 Main Lagi</button></div>
+</section>
+
+<!-- ============ VIDEO ============ -->
+<section class="page" id="p-video">
+ <button class="back" data-go="menu">⬅ Menu Utama</button>
+ <div class="card"><h2>🎬 Yuk, Menonton Video Pembelajaran!</h2>
+  <!-- ✏️ TEMPAT VIDEO: kosong sampai Anda mengisi tautan video -->
+  <div class="vbox" id="vbox"></div>
+  <p id="vlink" class="center"></p>
+  <div class="note" style="margin-top:14px"><b>Cara mengganti video (guru):</b>
+   <ol><li>Salin tautan video YouTube (contoh: https://www.youtube.com/watch?v=XXXXXXXXXXX).</li><li>Tempel di kotak di bawah, lalu klik <b>PASANG VIDEO</b>.</li><li>Agar video tetap ada untuk semua siswa, isi tautan pada <code>CONFIG.video</code> di bagian JavaScript file index.html.</li></ol></div>
+  <input id="vurl" placeholder="Tempel tautan video YouTube di sini">
+  <button class="btn" id="vset">▶ PASANG VIDEO</button><button class="btn p" id="vdel">🗑 KOSONGKAN</button>
+  <p>Atau pilih file video dari perangkat (sementara, hilang saat halaman ditutup):</p><input type="file" id="vfile" accept="video/*">
+  <p><small>Catatan: video YouTube butuh internet. Video dari file bisa diputar offline.</small></p>
+ </div>
+</section>
+
+<!-- LKPD & KUIS dibuat otomatis oleh JavaScript -->
+<section class="page" id="p-lkpd"></section>
+<section class="page" id="p-kuis"></section>
+
+<!-- ============ REFLEKSI ============ -->
+<section class="page" id="p-refleksi">
+ <button class="back" data-go="menu">⬅ Menu Utama</button>
+ <div class="card"><h2>💭 Refleksi Pembelajaran</h2><div id="rf"></div></div>
+</section>
+
+<!-- ============ HASIL BELAJAR ============ -->
+<section class="page" id="p-hasil">
+ <button class="back" data-go="menu">⬅ Menu Utama</button>
+ <div class="card"><h2 class="center">🏆 Hasil Belajar</h2><div id="hs"></div>
+  <div class="center"><button class="btn" onclick="window.print()">🖨 CETAK / SIMPAN PDF</button><button class="btn p" id="hdel">🗑 HAPUS DATA</button></div></div>
+</section>
+</main>
+<footer>© <span class="cr"></span> · <span class="sc"></span></footer>
+
+<script>
+/* ============================================================
+   ✏️ BAGIAN YANG MUDAH DIEDIT
+   ============================================================ */
+const CONFIG = {
+  creator: "Nama Pembuat",      // ← ganti nama pembuat
+  school:  "Nama Sekolah",      // ← ganti nama sekolah
+  video:   ""                   // ← tempel tautan YouTube di antara tanda kutip. Kosong = "Video pembelajaran akan segera hadir"
+};
+
+/* ✏️ SOAL LKPD (10 soal). Jenis soal:
+   mc    = pilihan ganda  {t:'mc', q:'Soal', o:['A','B','C','D'], a:indeksJawabanBenar (mulai 0)}
+   img   = berdasarkan gambar {t:'img', e:'emoji/gambar', q, o, a}
+   txt   = isian singkat  {t:'txt', q:'Soal', a:['jawaban1','jawaban2']}  (huruf kecil)
+   match = mencocokkan    {t:'match', q:'Soal', p:[['Bagian','Fungsi'],...]}  */
+const LKPD = [
+ {t:'mc',q:'Bagian tumbuhan yang menyerap air dari tanah adalah ...',o:['Daun','Akar','Bunga','Buah'],a:1},
+ {t:'mc',q:'Batang berfungsi untuk ...',o:['Membuat biji','Menyerap cahaya','Menopang tumbuhan dan menyalurkan air','Menarik lebah'],a:2},
+ {t:'img',e:'🌸',q:'Gambar di atas adalah bagian tumbuhan yang disebut ...',o:['Akar','Daun','Buah','Bunga'],a:3},
+ {t:'txt',q:'Tempat berlangsungnya fotosintesis adalah ... (tulis satu kata)',a:['daun']},
+ {t:'match',q:'Pasangkan bagian tumbuhan dengan fungsinya!',p:[['Akar','Menyerap air dan zat hara'],['Daun','Tempat fotosintesis'],['Bunga','Alat perkembangbiakan'],['Biji','Tumbuh menjadi tanaman baru']]},
+ {t:'mc',q:'Tumbuhan yang memiliki akar tunggang adalah ...',o:['Padi','Jagung','Mangga','Rumput'],a:2},
+ {t:'img',e:'🌰',q:'Gambar di atas adalah bagian tumbuhan yang disebut ...',o:['Biji','Akar','Batang','Daun'],a:0},
+ {t:'txt',q:'Bagian tumbuhan yang melindungi biji adalah ... (tulis satu kata)',a:['buah']},
+ {t:'mc',q:'Daun membantu tumbuhan dalam pertukaran ...',o:['Air','Gas','Tanah','Biji'],a:1},
+ {t:'txt',q:'Akar yang berupa banyak akar kecil disebut akar ... (tulis satu kata)',a:['serabut']}
+];
+
+/* ✏️ SOAL KUIS (10 soal pilihan ganda, 4 pilihan). a = nomor jawaban benar (mulai 0) */
+const KUIS = [
+ {t:'mc',q:'Fungsi akar bagi tumbuhan adalah ...',o:['Membuat makanan','Menyerap air dan menopang tumbuhan','Menghasilkan bunga','Menyebarkan biji'],a:1},
+ {t:'mc',q:'Air dan zat makanan disalurkan ke seluruh tubuh tumbuhan oleh ...',o:['Batang','Bunga','Biji','Buah'],a:0},
+ {t:'mc',q:'Proses membuat makanan dengan bantuan cahaya matahari disebut ...',o:['Penyerbukan','Fotosintesis','Pertumbuhan','Penyebaran'],a:1},
+ {t:'mc',q:'Alat perkembangbiakan pada tumbuhan adalah ...',o:['Akar','Daun','Bunga','Batang'],a:2},
+ {t:'mc',q:'Bagian yang melindungi biji adalah ...',o:['Buah','Akar','Daun','Batang'],a:0},
+ {t:'mc',q:'Biji dapat tumbuh menjadi ...',o:['Tanah','Tanaman baru','Air','Batu'],a:1},
+ {t:'mc',q:'Contoh tumbuhan berakar serabut adalah ...',o:['Mangga','Jambu','Padi','Durian'],a:2},
+ {t:'mc',q:'Hewan yang membantu penyerbukan bunga adalah ...',o:['Ikan','Lebah','Ular','Katak'],a:1},
+ {t:'mc',q:'Gas yang diambil daun dari udara untuk fotosintesis adalah ...',o:['Oksigen','Karbon dioksida','Nitrogen','Asap'],a:1},
+ {t:'mc',q:'Buah membantu tumbuhan dalam hal ...',o:['Menyerap air','Membuat makanan','Menyebarkan biji','Menopang batang'],a:2}
+];
+
+/* ✏️ ISI MATERI per bagian: [nama, gambar(emoji), [poin fungsi], catatan tambahan] */
+const PARTS = [
+ ['Akar','🥕',['Menyerap air dan zat hara dari tanah.','Menopang tumbuhan agar berdiri kokoh.'],'Ada 2 jenis akar: <b>akar tunggang</b> (satu akar besar, contoh: mangga, jambu) dan <b>akar serabut</b> (banyak akar kecil, contoh: padi, rumput).'],
+ ['Batang','🪵',['Menopang tubuh tumbuhan.','Menyalurkan air dan zat makanan.'],'Batang seperti jalan raya bagi air dan makanan!'],
+ ['Daun','🍃',['Tempat berlangsungnya fotosintesis.','Membantu pertukaran gas.'],'Daun mengambil karbon dioksida dan melepaskan oksigen.'],
+ ['Bunga','🌸',['Sebagai alat perkembangbiakan tumbuhan.'],'Kupu-kupu 🦋 dan lebah 🐝 membantu penyerbukan bunga.'],
+ ['Buah','🍎',['Melindungi biji.','Berperan membantu penyebaran biji.'],'Biji bisa dibawa oleh hewan, angin, atau air.'],
+ ['Biji','🌰',['Dapat tumbuh menjadi tanaman baru.'],'Di dalam biji ada calon tanaman kecil yang sedang tidur.']
+];
+const MENU = [['petunjuk','Petunjuk Pengerjaan','📖','b'],['tujuan','Tujuan Pembelajaran','🎯','p'],['materi','Materi Pembelajaran','🌱','g'],['video','Video Pembelajaran','🎬','v'],
+ ['lkpd','LKPD Digital','📝','y'],['kuis','Kuis Petualangan','🎮','p'],['refleksi','Refleksi','💭','b'],['hasil','Hasil Belajar','🏆','g']];
+const STEPS = ['Klik menu utama untuk memilih kegiatan belajar.','Bacalah tujuan pembelajaran.','Pelajari materi bagian tubuh tumbuhan.','Tonton video pembelajaran.','Kerjakan LKPD digital dengan mengisi nama dan kelas terlebih dahulu.','Kerjakan kuis dengan mengisi nama dan kelas terlebih dahulu.','Lihat nilai akhir setelah menyelesaikan kegiatan.','Isi refleksi pembelajaran.'];
+const RQ = ['Apa hal baru yang kamu pelajari hari ini?','Bagian tubuh tumbuhan apa yang paling menarik bagimu?','Apa fungsi akar bagi tumbuhan?','Apakah kamu senang belajar menggunakan media ini?','Apakah kamu sudah memahami materi bagian tubuh tumbuhan?'];
+const RO = ['Sangat senang.','Senang.','Cukup senang.','Masih perlu belajar lagi.'];
+
+/* ============================================================
+   MESIN WEBSITE (tidak perlu diubah)
+   ============================================================ */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let DB={}; try{DB=JSON.parse(localStorage.getItem('ptt')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('ptt',JSON.stringify(DB))}catch(e){}};
+const GAMES={
+ lkpd:{title:'LEMBAR KERJA PESERTA DIDIK (LKPD)',sub:'Materi: Bagian Tubuh Tumbuhan',Q:LKPD,btn:'MULAI MENGERJAKAN',again:'ULANGI LKPD',hasil:'HASIL LKPD'},
+ kuis:{title:'KUIS PETUALANGAN',sub:'Jawab dengan teliti ya!',Q:KUIS,btn:'MULAI KUIS',again:'COBA LAGI',hasil:'HASIL KUIS'}};
+const ST={};
+
+function go(id){
+ $$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
+ if(GAMES[id])gate(id); if(id==='hasil')renderHasil(); if(id==='video')renderVideo(); if(id==='refleksi')renderRef();
+ document.body.dataset.p=id;$('#who').textContent=DB.nama?'👤 '+DB.nama:'';scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+
+function beep(ok){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);
+ o.frequency.setValueAtTime(ok?660:220,c.currentTime);if(ok)o.frequency.setValueAtTime(880,c.currentTime+.12);
+ g.gain.setValueAtTime(.15,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.35);o.start();o.stop(c.currentTime+.35)}catch(e){}}
+function pop(){for(let i=0;i<10;i++){const s=document.createElement('span');s.className='pop';s.textContent=['⭐','🌸','🌼','🦋'][i%4];
+ s.style.left=(20+Math.random()*60)+'vw';s.style.top=(50+Math.random()*20)+'vh';document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}}
+
+/* ----- Gerbang nama & kelas ----- */
+function gate(k){
+ const g=GAMES[k];
+ $('#p-'+k).innerHTML=`<button class="back" data-go="menu">⬅ Menu Utama</button><div class="card center"><svg class="mas"><use href="#mas"/></svg><h2>${g.title}</h2><p>${g.sub}</p><p>Isi dulu nama dan kelasmu ya!</p>
+ <input id="${k}-n" placeholder="Nama lengkap" maxlength="40" value="${esc(DB.nama||'')}"><input id="${k}-c" placeholder="Kelas (contoh: 4A)" maxlength="10" value="${esc(DB.kelas||'')}">
+ <p class="err" id="${k}-e"></p><button class="btn big" id="${k}-go">${g.btn}</button></div>`;
+ $('#'+k+'-go').onclick=()=>{const n=$('#'+k+'-n').value.trim(),c=$('#'+k+'-c').value.trim();
+  if(!n||!c){$('#'+k+'-e').textContent='Nama dan kelas harus diisi dulu ya 🙂';return}
+  DB.nama=n;DB.kelas=c;save();ST[k]={i:0,b:0};ask(k)};
+}
+
+/* ----- Menampilkan satu soal ----- */
+function ask(k){
+ const g=GAMES[k],s=ST[k],q=g.Q[s.i],N=g.Q.length,el=$('#p-'+k);s.done=false;let body='';
+ if(q.t==='mc'||q.t==='img')body=(q.e?`<div class="emo">${q.e}</div>`:'')+q.o.map((o,i)=>`<button class="opt" data-i="${i}">${'ABCD'[i]}. ${esc(o)}</button>`).join('');
+ else if(q.t==='txt')body=`<input id="ans" placeholder="Ketik jawabanmu..." autocomplete="off"><button class="btn b" id="chk">PERIKSA JAWABAN</button>`;
+ else{const fs=q.p.map(p=>p[1]).sort(()=>Math.random()-.5);
+  body=q.p.map((p,i)=>`<div class="mrow"><b>${esc(p[0])}</b><select data-i="${i}"><option value="">Pilih fungsi...</option>${fs.map(f=>`<option>${esc(f)}</option>`).join('')}</select></div>`).join('')+`<button class="btn b" id="chk">PERIKSA JAWABAN</button>`}
+ el.innerHTML=`<div class="card"><div class="top"><span>Soal ${s.i+1} dari ${N}</span><span>⭐ Poin: ${Math.round(s.b*100/N)}</span></div><div class="bar"><i style="width:${s.i/N*100}%"></i></div>
+ <h3>${esc(q.q)}</h3>${body}<div class="fb" id="fb"></div><button class="btn y hide" id="nx">${s.i+1<N?'SOAL BERIKUTNYA ➡':'LIHAT HASIL 🏁'}</button></div>`;
+ if(q.t==='mc'||q.t==='img')$$('#p-'+k+' .opt').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.i;$$('#p-'+k+' .opt').forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add('ok');else if(j===i)x.classList.add('no')});
+  fin(k,i===q.a,'Jawaban yang benar: '+q.o[q.a])});
+ else if(q.t==='txt')$('#chk').onclick=()=>{const v=$('#ans').value.trim().toLowerCase();if(!v){$('#fb').textContent='Tulis jawabanmu dulu ya.';return}
+  $('#ans').disabled=true;$('#chk').disabled=true;fin(k,q.a.includes(v),'Jawaban yang benar: '+q.a[0])};
+ else $('#chk').onclick=()=>{const ss=$$('#p-'+k+' select');if(ss.some(x=>!x.value)){$('#fb').textContent='Pilih semua jawaban dulu ya.';return}
+  let all=true;ss.forEach((x,i)=>{const ok=x.value===q.p[i][1];if(!ok)all=false;x.style.background=ok?'#b6f0bd':'#ffc9d2';x.disabled=true});
+  $('#chk').disabled=true;fin(k,all,'Pasangan benar: '+q.p.map(p=>p[0]+' = '+p[1]).join('; '))};
+}
+function fin(k,ok,detail){
+ const s=ST[k],g=GAMES[k],N=g.Q.length;if(s.done)return;s.done=true;
+ if(ok){s.b++;pop()}beep(ok);
+ $('#fb').textContent=ok?`🎉 Hore, jawabanmu benar! +${Math.round(100/N)} poin`:`😅 Belum tepat, tidak apa-apa. ${detail}`;
+ $('#fb').style.color=ok?'#2f7d46':'#c0305a';
+ const nx=$('#nx');nx.classList.remove('hide');nx.onclick=()=>{s.i++;s.i<N?ask(k):finish(k)};
+}
+function pred(n){return n>=90?['Sangat Baik 🏆','Luar biasa! Kamu hebat sekali, pertahankan ya!']:n>=75?['Baik ⭐','Bagus sekali! Sedikit lagi kamu jadi juara!']:n>=60?['Cukup 🙂','Lumayan! Ayo baca materi lagi dan coba lagi.']:['Perlu Belajar Lagi 💪','Jangan menyerah! Pelajari materinya lagi, kamu pasti bisa!']}
+function finish(k){
+ const g=GAMES[k],s=ST[k],N=g.Q.length,n=Math.round(s.b/N*100),[p,m]=pred(n);
+ DB[k]={b:s.b,s:N-s.b,n:N,nilai:n};save();
+ $('#p-'+k).innerHTML=`<div class="card center"><h2>🏁 ${g.hasil}</h2><svg class="mas"><use href="#mas"/></svg>
+ <table style="text-align:left"><tr><td>Nama</td><td>${esc(DB.nama)}</td></tr><tr><td>Kelas</td><td>${esc(DB.kelas)}</td></tr><tr><td>Total soal</td><td>${N}</td></tr><tr><td>Jawaban benar</td><td>${s.b}</td></tr><tr><td>Jawaban salah</td><td>${N-s.b}</td></tr></table>
+ <p>Nilai akhir</p><div class="score">${n}</div><h3>${p}</h3><p class="note">${m}</p>
+ <button class="btn y" id="again">🔄 ${g.again}</button><button class="btn" data-go="menu">🏠 KEMBALI KE MENU UTAMA</button></div>`;
+ $('#again').onclick=()=>{ST[k]={i:0,b:0};ask(k)};scrollTo(0,0);
+}
+
+/* ----- Materi ----- */
+function showPart(i){const p=PARTS[i];$$('#tabs .btn').forEach((b,j)=>b.classList.toggle('on',j===i));
+ $('#partBox').innerHTML=`<div class="emo">${p[1]}</div><h3>${p[0]}</h3><ul>${p[2].map(f=>`<li>${f}</li>`).join('')}</ul><p class="note">${p[3]}</p>`}
+function mg(){
+ const P=PARTS.map(p=>[p[0],p[2][0].replace(/\.$/,'')]),F=P.map(p=>p[1]).sort(()=>Math.random()-.5);let a=null,ok=0;$('#mgf').textContent='';
+ $('#mg').innerHTML=`<div>${P.map(p=>`<button class="chip" data-k="${p[0]}">${p[0]}</button>`).join('')}</div><div>${F.map(f=>`<button class="chip" data-v="${esc(f)}">${esc(f)}</button>`).join('')}</div>`;
+ $$('#mg [data-k]').forEach(b=>b.onclick=()=>{if(b.disabled)return;$$('#mg [data-k]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');a=b});
+ $$('#mg [data-v]').forEach(b=>b.onclick=()=>{if(!a||b.disabled)return;
+  if(P.find(p=>p[0]===a.dataset.k)[1]===b.dataset.v){a.classList.remove('sel');a.classList.add('ok');b.classList.add('ok');a.disabled=b.disabled=true;a=null;ok++;beep(true);
+   if(ok===P.length){$('#mgf').textContent='🎉 Hebat! Semua pasangan benar!';pop()}}
+  else{beep(false);b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400)}});
+}
+
+/* ----- Video ----- */
+function emb(u){const m=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+ if(m)return `<iframe src="https://www.youtube.com/embed/${m[1]}" title="Video pembelajaran" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+ if(/\.(mp4|webm|ogg)(\?|$)/i.test(u))return `<video src="${esc(u)}" controls></video>`;
+ return `<iframe src="${esc(u)}" title="Video pembelajaran" allowfullscreen></iframe>`}
+function renderVideo(){const u=DB.video||CONFIG.video,box=$('#vbox');
+ if(u){box.className='vbox has';box.innerHTML=emb(u);$('#vlink').innerHTML=/^https?:/.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">Video tidak tampil? Buka di tab baru</a>`:''}
+ else{$('#vlink').innerHTML='';box.className='vbox';box.innerHTML='<div><div class="emo">🎬</div><h3>Video pembelajaran akan segera hadir</h3><p>Tempat video masih kosong.</p></div>'}}
+
+/* ----- Refleksi ----- */
+function renderRef(){const R=DB.ref||{a:[],r:[]};
+ $('#rf').innerHTML=RQ.map((q,i)=>`<div class="rq"><b>${i+1}. ${q}</b>${i>2?`<div class="rad">${RO.map(o=>`<label><input type="radio" name="r${i}" value="${o}" ${R.r[i]===o?'checked':''}> ${o}</label>`).join('')}</div>`:''}<textarea id="t${i}" rows="2" placeholder="Tulis jawabanmu di sini...">${esc(R.a[i]||'')}</textarea></div>`).join('')+`<button class="btn" id="sv">💾 SIMPAN REFLEKSI</button><p class="fb" id="sm"></p>`;
+ $('#sv').onclick=()=>{DB.ref={a:RQ.map((_,i)=>$('#t'+i).value.trim()),r:RQ.map((_,i)=>{const c=document.querySelector(`input[name=r${i}]:checked`);return c?c.value:''})};save();$('#sm').textContent='✅ Refleksi tersimpan!'}}
+
+/* ----- Hasil belajar ----- */
+function renderHasil(){
+ const L=DB.lkpd,K=DB.kuis,R=DB.ref,row=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`,bs=x=>x?`${x.b} benar, ${x.s} salah`:'-';
+ $('#hs').innerHTML=`<table>${row('Nama',esc(DB.nama||'-'))}${row('Kelas',esc(DB.kelas||'-'))}${row('Nilai LKPD',L?L.nilai:'Belum dikerjakan')}${row('Jawaban LKPD',bs(L))}${row('Nilai Kuis',K?K.nilai:'Belum dikerjakan')}${row('Jawaban Kuis',bs(K))}</table><h3>Refleksi Siswa</h3>`+
+ (R?RQ.map((q,i)=>`<p><b>${i+1}. ${q}</b><br>${esc(R.r[i]||'')} ${esc(R.a[i]||(R.r[i]?'':'-'))}</p>`).join(''):'<p>Belum mengisi refleksi.</p>')}
+
+/* ----- Mulai ----- */
+$$('.cr').forEach(e=>e.textContent=CONFIG.creator);$$('.sc').forEach(e=>e.textContent=CONFIG.school);
+$('#menuGrid').innerHTML=MENU.map(m=>`<button class="btn ${m[3]==='g'?'':m[3]}" data-go="${m[0]}"><span>${m[2]}</span>${m[1]}</button>`).join('');
+$('#petunjukList').innerHTML=STEPS.map(s=>`<li>${s}</li>`).join('');
+$('#tabs').innerHTML=PARTS.map((p,i)=>`<button class="btn ${['','y','p','b','v','y'][i]}">${p[1]} ${p[0]}</button>`).join('');
+$$('#tabs .btn').forEach((b,i)=>b.onclick=()=>showPart(i));showPart(0);mg();$('#mgr').onclick=mg;
+$('#vset').onclick=()=>{const u=$('#vurl').value.trim();if(u){DB.video=u;save();renderVideo()}};
+$('#vdel').onclick=()=>{delete DB.video;save();$('#vurl').value='';CONFIG.video='';renderVideo()};
+$('#vfile').onchange=e=>{const f=e.target.files[0];if(f){const box=$('#vbox');box.className='vbox has';box.innerHTML='<video controls></video>';box.firstChild.src=URL.createObjectURL(f)}};
+$('#hdel').onclick=()=>{if(confirm('Hapus semua data hasil belajar di perangkat ini?')){const v=DB.video;DB={};if(v)DB.video=v;save();renderHasil()}};
+</script>
+</body>
+</html>
